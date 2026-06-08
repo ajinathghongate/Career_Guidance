@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Recommendations{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <div>
+      <h2>Career Recommendations</h2>
+      <p class="text-muted">Based on your latest test results</p>
+    </div>
+    <a href="/tests/" class="btn btn-primary">📝 Take Another Test</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  {% for r in results %}
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <h5 class="card-title mb-0">{{ r.test.name }}</h5>
+            <span class="badge bg-success">Score: {{ r.score|floatformat:1 }}%</span>
+          </div>
+          <p class="text-muted small mb-3">{{ r.date_taken|date:'M d, Y H:i' }}</p>
+          <div class="mb-3">
+            <span class="badge bg-info">Results</span>
+            <span class="ms-2 small text-muted">{{ r.analysis }}</span>
+          </div>
+
+          {% for rec in r.recommendations.all %}
+            <div class="border rounded p-3 mb-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="fw-bold">{{ rec.career_name }}</div>
+                <span class="badge bg-secondary">{{ rec.generated_by_type }}</span>
+              </div>
+              <div class="mt-2">{{ rec.description|default:'No description.' }}</div>
+              <div class="small text-muted mt-1">Confidence: {{ rec.confidence_score|floatformat:0 }}%</div>
+            </div>
+          {% empty %}
+            <div class="alert alert-secondary">No recommendations yet for this result.</div>
+          {% endfor %}
+
+          <div class="d-flex gap-2">
+            <a href="/tests/" class="btn btn-outline-primary btn-sm">Try More Tests</a>
+            <a href="/subscriptions/" class="btn btn-outline-warning btn-sm">Upgrade Plan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">No results yet. Take a test to see recommendations.</div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

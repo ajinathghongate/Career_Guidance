@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Expert Dashboard{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <div>
+      <h2>Expert Dashboard</h2>
+      <p class="text-muted">Review results, contribute questions, and provide expert recommendations</p>
+    </div>
+    <a class="btn btn-primary" href="/experts/results/">📊 View Results</a>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-primary">{{ total_tests }}</h3>
+        <p class="mb-0">Total Tests</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-success">{{ total_questions }}</h3>
+        <p class="mb-0">Questions</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-info">{{ my_questions }}</h3>
+        <p class="mb-0">My Questions</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-warning">{{ pending_reviews }}</h3>
+        <p class="mb-0">Pending Expert Reviews</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light"><strong>Recent Results</strong></div>
+      <div class="card-body">
+        {% if recent_results %}
+          <div class="list-group list-group-flush">
+            {% for r in recent_results %}
+              <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  <div><strong>{{ r.user.username }}</strong> — {{ r.test.name }}</div>
+                  <div class="small text-muted">{{ r.date_taken|date:'M d, Y H:i' }}</div>
+                </div>
+                <span class="badge bg-success">{{ r.score|floatformat:1 }}%</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-secondary">No results yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-light"><strong>Actions</strong></div>
+      <div class="card-body d-grid gap-2">
+        <a href="/adminpanel/questions/" class="btn btn-outline-primary">➕ Add Question</a>
+        <a href="/tests/" class="btn btn-outline-dark">📝 Explore Tests</a>
+        <a href="/recommendations/" class="btn btn-outline-success">💡 View Recommendations</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

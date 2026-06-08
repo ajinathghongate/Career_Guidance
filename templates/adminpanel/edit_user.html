@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Edit User{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Edit User: {{ user_obj.username }}</h2>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label"><strong>Username:</strong> {{ user_obj.username }}</label>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><strong>Email:</strong> {{ user_obj.email }}</label>
+      </div>
+      <div class="mb-3">
+        <label for="role" class="form-label">Role</label>
+        <select class="form-select" id="role" name="role" required>
+          <option value="USER" {% if user_obj.role == 'USER' %}selected{% endif %}>User</option>
+          <option value="ADMIN" {% if user_obj.role == 'ADMIN' %}selected{% endif %}>Admin</option>
+          <option value="EXPERT" {% if user_obj.role == 'EXPERT' %}selected{% endif %}>Expert</option>
+        </select>
+      </div>
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="is_active" name="is_active" {% if user_obj.is_active %}checked{% endif %}>
+        <label class="form-check-label" for="is_active">Active</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{% url 'adminpanel:manage_users' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

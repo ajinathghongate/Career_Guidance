@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Manage Tests{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <div>
+      <h2>Manage Tests</h2>
+      <p class="text-muted">Total: {{ tests.count }} tests</p>
+    </div>
+    <div>
+      <a href="{% url 'adminpanel:add_test' %}" class="btn btn-success">+ Add Test</a>
+      <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-secondary">← Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  {% for test in tests %}
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ test.name }}</h5>
+          <p class="card-text">
+            <span class="badge bg-primary">{{ test.type }}</span>
+            <span class="text-muted ms-2">{{ test.questions.count }} questions</span>
+          </p>
+          <p class="text-muted small">Created by {{ test.created_by.username }} on {{ test.created_at|date:'M d, Y' }}</p>
+          <a href="{% url 'adminpanel:edit_test' test.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <a href="{% url 'adminpanel:delete_test' test.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">No tests yet. <a href="{% url 'adminpanel:add_test' %}">Create one now</a></div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}{{ test.name }}{% endblock %}
+{% block content %}
+<div class="row mb-4 align-items-center">
+  <div class="col-md-8">
+    <h2 class="mb-0">{{ test.name }}</h2>
+    <p class="text-muted">{{ test.type }} | {{ questions|length }} Questions</p>
+  </div>
+  <div class="col-md-4 text-md-end mt-3 mt-md-0">
+    <div class="alert alert-warning py-2 mb-0"><strong>Time Left:</strong> <span id="timer" data-secs="{{ remaining_seconds|default:600 }}">--:--</span></div>
+  </div>
+</div>
+
+{% if questions %}
+<form method="post" id="testForm">
+  {% csrf_token %}
+  {% for question in questions %}
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-light">
+        <strong>Question {{ forloop.counter }}</strong>
+      </div>
+      <div class="card-body">
+        <p class="card-text">{{ question.question_text }}</p>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}_a" value="A" required>
+          <label class="form-check-label" for="q{{ question.id }}_a">
+            A) {{ question.options.A }}
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}_b" value="B">
+          <label class="form-check-label" for="q{{ question.id }}_b">
+            B) {{ question.options.B }}
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}_c" value="C">
+          <label class="form-check-label" for="q{{ question.id }}_c">
+            C) {{ question.options.C }}
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}_d" value="D">
+          <label class="form-check-label" for="q{{ question.id }}_d">
+            D) {{ question.options.D }}
+          </label>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+  
+  <div class="d-grid gap-2">
+    <button type="submit" class="btn btn-primary btn-lg">Submit Test</button>
+    <a href="{% url 'tests:home' %}" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+{% else %}
+<div class="alert alert-warning">
+  This test has no questions yet. Please contact an administrator.
+</div>
+<a href="{% url 'tests:home' %}" class="btn btn-secondary">Back to Tests</a>
+{% endif %}
+<script>
+  (function(){
+    const timerEl = document.getElementById('timer');
+    if (!timerEl) return;
+    let remaining = parseInt(timerEl.getAttribute('data-secs') || '600');
+    const form = document.getElementById('testForm');
+
+    function format(secs){
+      const m = Math.floor(secs / 60).toString().padStart(2,'0');
+      const s = (secs % 60).toString().padStart(2,'0');
+      return `${m}:${s}`;
+    }
+
+    function tick(){
+      timerEl.textContent = format(remaining);
+      if (remaining <= 0){
+        // Auto submit when time is up
+        if (form){
+          form.submit();
+        }
+        return;
+      }
+      remaining -= 1;
+      setTimeout(tick, 1000);
+    }
+
+    // Warn user before leaving during test
+    window.addEventListener('beforeunload', function (e) {
+      if (form) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    tick();
+  })();
+</script>
+{% endblock %}

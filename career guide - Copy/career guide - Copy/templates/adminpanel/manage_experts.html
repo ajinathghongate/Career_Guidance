@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Manage Experts{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <div>
+      <h2>Manage Experts</h2>
+      <p class="text-muted">Total: {{ experts.count }} experts</p>
+    </div>
+    <div>
+      <a href="{% url 'adminpanel:add_expert' %}" class="btn btn-success">+ Add Expert</a>
+      <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-secondary">← Back</a>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  {% for expert in experts %}
+    <div class="col-md-6">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ expert.name }}</h5>
+          <p class="card-text">
+            <span class="badge bg-info">{{ expert.expertise_area }}</span>
+          </p>
+          <p class="text-muted small">{{ expert.contact_info|truncatewords:15 }}</p>
+          <p class="text-muted small">Hired by: {{ expert.hired_by.username }}</p>
+          <a href="{% url 'adminpanel:edit_expert' expert.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+          <a href="{% url 'adminpanel:delete_expert' expert.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">No experts yet. <a href="{% url 'adminpanel:add_expert' %}">Add one now</a></div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

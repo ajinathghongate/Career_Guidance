@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Subscriptions{% endblock %}
+{% block content %}
+<h2>Subscription Plans</h2>
+<div class="row">
+  {% for p in plans %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">${{ p.price }} / {{ p.duration }} days</h6>
+        <p class="card-text">{{ p.description }}</p>
+        <a href="#" class="btn btn-primary disabled">Subscribe (WIP)</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No plans yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h2>Admin Dashboard</h2>
+    <p class="text-muted">Manage your Career Guider platform</p>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-primary">{{ total_users }}</h3>
+        <p class="mb-0">Total Users</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-success">{{ total_tests }}</h3>
+        <p class="mb-0">Total Tests</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-warning">{{ total_plans }}</h3>
+        <p class="mb-0">Subscription Plans</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center shadow-sm">
+      <div class="card-body">
+        <h3 class="text-info">{{ total_experts }}</h3>
+        <p class="mb-0">Experts</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Recent Users</h5>
+      </div>
+      <div class="card-body">
+        <div class="list-group list-group-flush">
+          {% for user in recent_users %}
+            <div class="list-group-item">
+              <strong>{{ user.username }}</strong> ({{ user.role }})
+              <br><small class="text-muted">{{ user.email }} - Joined {{ user.date_joined|date:'M d, Y' }}</small>
+            </div>
+          {% empty %}
+            <div class="list-group-item">No users yet</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Recent Test Results</h5>
+      </div>
+      <div class="card-body">
+        <div class="list-group list-group-flush">
+          {% for result in recent_results %}
+            <div class="list-group-item">
+              <strong>{{ result.user.username }}</strong> - {{ result.test.name }}
+              <br><small class="text-muted">Score: {{ result.score }} - {{ result.date_taken|date:'M d, Y' }}</small>
+            </div>
+          {% empty %}
+            <div class="list-group-item">No results yet</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white">
+        <h5 class="mb-0">Quick Actions</h5>
+      </div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a href="{% url 'adminpanel:manage_users' %}" class="btn btn-outline-primary w-100">
+              👥 Manage Users
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'adminpanel:manage_tests' %}" class="btn btn-outline-success w-100">
+              📝 Manage Tests
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'adminpanel:manage_plans' %}" class="btn btn-outline-warning w-100">
+              💳 Manage Plans
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'adminpanel:manage_experts' %}" class="btn btn-outline-info w-100">
+              👨‍🏫 Manage Experts
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'adminpanel:manage_questions' %}" class="btn btn-outline-secondary w-100">
+              ❓ Manage Questions
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="/admin/" class="btn btn-outline-dark w-100">
+              ⚙️ Django Admin
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

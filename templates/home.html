@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}Home | Career Guider{% endblock %}
+{% block content %}
+
+{% if user.is_authenticated %}
+  <!-- Logged in user home -->
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4">Welcome back, {{ user.name|default:user.username }}!</h2>
+      <p class="lead">Continue your career journey</p>
+    </div>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">📝 Take Tests</h5>
+          <p class="card-text">Discover your strengths and interests through our career assessments.</p>
+          <a href="/tests/" class="btn btn-primary">Browse Tests</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">💡 Recommendations</h5>
+          <p class="card-text">View personalized career recommendations based on your test results.</p>
+          <a href="/recommendations/" class="btn btn-success">View Recommendations</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">⭐ Subscriptions</h5>
+          <p class="card-text">Upgrade your plan to unlock premium features and expert guidance.</p>
+          <a href="/subscriptions/" class="btn btn-warning">View Plans</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% else %}
+  <!-- Public landing page -->
+  <div class="row align-items-center py-5">
+    <div class="col-lg-6">
+      <h1 class="display-4 fw-bold mb-4">Find Your Perfect Career Path</h1>
+      <p class="lead mb-4">Take scientifically-designed assessments, get expert recommendations, and make informed career decisions with confidence.</p>
+      <div class="d-grid gap-2 d-md-flex">
+        <a href="/users/register/" class="btn btn-primary btn-lg px-4">Get Started Free</a>
+        <button class="btn btn-outline-secondary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="p-5 bg-light rounded-3 text-center">
+        <h3 class="mb-4">Why Choose Career Guider?</h3>
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="p-3 border rounded">
+              <h4>📊</h4>
+              <p class="mb-0 small">Scientific Assessments</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 border rounded">
+              <h4>👨‍🏫</h4>
+              <p class="mb-0 small">Expert Guidance</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 border rounded">
+              <h4>🎯</h4>
+              <p class="mb-0 small">Personalized Results</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-3 border rounded">
+              <h4>📈</h4>
+              <p class="mb-0 small">Career Growth</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row py-5">
+    <div class="col-12 text-center">
+      <h2 class="mb-4">How It Works</h2>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <span class="badge bg-primary rounded-circle p-3 fs-4">1</span>
+      </div>
+      <h5>Create Account</h5>
+      <p class="text-muted">Sign up in seconds and access our platform</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <span class="badge bg-primary rounded-circle p-3 fs-4">2</span>
+      </div>
+      <h5>Take Assessments</h5>
+      <p class="text-muted">Complete career tests tailored to your interests</p>
+    </div>
+    <div class="col-md-4 text-center">
+      <div class="mb-3">
+        <span class="badge bg-primary rounded-circle p-3 fs-4">3</span>
+      </div>
+      <h5>Get Recommendations</h5>
+      <p class="text-muted">Receive personalized career guidance</p>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Login to Career Guider</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="username" class="form-label">Username or Email</label>
+              <input type="text" class="form-control" id="username" name="username" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" name="password" required>
+            </div>
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert alert-warning">{{ message }}</div>
+              {% endfor %}
+            {% endif %}
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+          <div class="text-center mt-3">
+            <small>Don't have an account? <a href="/users/register/">Register here</a></small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}

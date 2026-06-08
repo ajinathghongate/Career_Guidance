@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12 d-flex justify-content-between align-items-center">
+    <div>
+      <h2>Manage Users</h2>
+      <p class="text-muted">Total: {{ users.count }} users</p>
+    </div>
+    <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-secondary">← Back to Dashboard</a>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td><strong>{{ user.username }}</strong></td>
+              <td>{{ user.email }}</td>
+              <td><span class="badge bg-{{ user.role|lower }}">{{ user.role }}</span></td>
+              <td>
+                {% if user.is_active %}
+                  <span class="badge bg-success">Active</span>
+                {% else %}
+                  <span class="badge bg-secondary">Inactive</span>
+                {% endif %}
+              </td>
+              <td>{{ user.date_joined|date:'M d, Y' }}</td>
+              <td>
+                <a href="{% url 'adminpanel:edit_user' user.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                {% if user.id != request.user.id %}
+                  <a href="{% url 'adminpanel:delete_user' user.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" class="text-center">No users found</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
